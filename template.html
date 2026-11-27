@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What the Lean proof settled · 23 of 149 GRH papers</title>
+<meta name="description" content="149 arXiv papers prove something assuming GRH. If the November 2026 Lean proof of RH and Dirichlet GRH passes review, 23 are settled outright and 9 in part. Every paper, its exact hypothesis, and a verbatim quote.">
+<link rel="canonical" href="https://fibonacciai.github.io/lean-grh-settled/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="lean-grh-settled">
+<meta property="og:url" content="https://fibonacciai.github.io/lean-grh-settled/">
+<meta property="og:title" content="What the Lean proof settled: 23 of 149 GRH papers">
+<meta property="og:description" content="If the Lean proof of RH + Dirichlet GRH passes review: 23 papers settled outright, 9 in part. Most &quot;assuming GRH&quot; papers need L-functions it doesn't cover.">
+<meta property="og:image" content="https://fibonacciai.github.io/lean-grh-settled/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A grid of 149 squares, one per paper: 23 green settled, 9 amber partly settled, the rest still conditional.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What the Lean proof settled: 23 of 149 GRH papers">
+<meta name="twitter:description" content="If the Lean proof passes review: 23 settled outright, 9 in part. Every paper, its exact hypothesis, a verbatim quote.">
+<meta name="twitter:image" content="https://fibonacciai.github.io/lean-grh-settled/og.png">
+<meta name="theme-color" content="#0A0B0F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230A0B0F'/%3E%3Crect x='3' y='3' width='4' height='4' rx='1' fill='%234BE3A6'/%3E%3Crect x='9' y='3' width='4' height='4' rx='1' fill='%23F5B544'/%3E%3Crect x='3' y='9' width='4' height='4' rx='1' fill='%23464C5B'/%3E%3Crect x='9' y='9' width='4' height='4' rx='1' fill='%23464C5B'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0A0B0F;--bg2:#0F1116;--surface:#13151C;--surface2:#191C25;--line:#252935;--line2:#323746;
+  --ink:#EDEEF2;--ink2:#C9CCD6;--mute:#8A90A0;--faint:#5D6372;
+  --settled:#4BE3A6;--partly:#F5B544;--cond:#464C5B;--unclear:#9B8CFF;
+  --h-DEDEKIND_GENERAL:#6C8CFF;--h-ARTIN_CHEBOTAREV:#C57CFF;--h-AUTOMORPHIC:#FF7A9A;--h-KUMMER:#36C9DB;--h-OTHER:#E8D27A;--h-UNSPECIFIED:#7D8395;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Charter","Bitstream Charter",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(1200px 600px at 85% -10%,rgba(75,227,166,.07),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(155,140,255,.05),transparent 60%);
+  background-repeat:no-repeat;padding:0 max(18px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(18px,env(safe-area-inset-left))}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 0 72px;display:flex;flex-direction:column;gap:72px}
+a{color:inherit;text-decoration-color:var(--line2);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--settled)}
+:focus-visible{outline:2px solid var(--settled);outline-offset:2px;border-radius:4px}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font:500 clamp(26px,3.4vw,34px)/1.15 var(--serif);letter-spacing:-.01em}
+h3{font:600 16px/1.35 var(--sans)}
+p{margin:0}
+.mono{font-family:var(--mono)}
+.num{font-variant-numeric:tabular-nums}
+.kicker{font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.mute{color:var(--mute)}
+section{display:flex;flex-direction:column;gap:22px}
+.sec-head{display:flex;flex-direction:column;gap:10px;max-width:72ch}
+.sec-head p{color:var(--ink2)}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font:12px var(--mono);color:var(--mute)}
+@media (max-width:560px){.top>span:last-child{display:none}}
+.top .mark{display:inline-flex;gap:8px;align-items:center;color:var(--ink2)}
+.top .mark i{display:inline-grid;grid-template-columns:repeat(2,5px);gap:2px}
+.top .mark i b{width:5px;height:5px;border-radius:1px;background:var(--cond)}
+.top .mark i b:first-child{background:var(--settled)}.top .mark i b:nth-child(2){background:var(--partly)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:32px}}
+.hero h1{font:500 clamp(38px,6.2vw,68px)/1.02 var(--serif);letter-spacing:-.025em}
+.hero h1 em{font-style:italic;color:var(--settled)}
+.hero .lede{font-size:clamp(17px,2vw,19px);color:var(--ink2);max-width:56ch;margin-top:20px}
+.hero .lede b{color:var(--ink);font-weight:600}
+.caveat{margin-top:18px;display:block;font-size:14px;color:var(--mute);max-width:58ch;border-left:2px solid var(--partly);padding-left:12px}
+.big{background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.big .figure{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big .figure .n{font:500 clamp(84px,12vw,128px)/.9 var(--serif);color:var(--settled);letter-spacing:-.04em}
+.big .figure .of{font:500 22px/1.2 var(--serif);color:var(--ink2)}
+.big .figure .of span{display:block;font:13px/1.5 var(--sans);color:var(--mute)}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--cond);gap:2px}
+.stack i{display:block;height:100%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:460px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat b{font:600 22px var(--mono);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--mute);line-height:1.35}
+.stat .dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+
+/* grid */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.seg{display:inline-flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:3px}
+.seg button{font:500 13px var(--sans);color:var(--mute);background:transparent;border:0;border-radius:7px;padding:7px 12px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed="true"]{background:var(--surface2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend b{font:500 12px var(--mono);color:var(--mute)}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.waffle{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:5px}
+@media (max-width:520px){.waffle{grid-template-columns:repeat(auto-fill,minmax(19px,1fr));gap:4px}}
+.cell{aspect-ratio:1;border-radius:4px;border:0;padding:0;cursor:pointer;background:var(--cond);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:hover){.cell:hover{transform:scale(1.22);z-index:1}}
+@media (prefers-reduced-motion:no-preference){.cell{transition:transform .12s,background-color .25s,opacity .25s}}
+.cell[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+.cell.dim{opacity:.18}
+.c-settled{background:var(--settled)}.c-partly{background:var(--partly)}.c-conditional{background:var(--cond)}
+.c-unclear{background:repeating-linear-gradient(45deg,var(--unclear) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--unclear)}
+.detail{min-height:92px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.detail .hint{color:var(--mute);font-size:14px}
+.detail .t{font-weight:600;font-size:15px;line-height:1.4}
+.detail .why{font-size:14px;color:var(--ink2)}
+.detail .row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px}
+.btn{font:500 13px var(--sans);color:var(--bg);background:var(--ink);border:0;border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+
+/* coverage */
+.cover{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px}
+@media (max-width:760px){.cover{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card.yes{border-color:rgba(75,227,166,.35);background:linear-gradient(180deg,rgba(75,227,166,.06),var(--surface) 60%)}
+.card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.card li{display:flex;gap:10px;font-size:15px;color:var(--ink2)}
+.card li::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;margin-top:9px;background:var(--settled)}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,210px) 1fr 34px;gap:12px;align-items:center;font-size:14px;color:var(--ink2);background:none;border:0;padding:4px 6px;margin:0 -6px;border-radius:8px;cursor:pointer;text-align:left;font-family:var(--sans)}
+.bar:hover{background:var(--surface2)}
+@media (max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 34px}.bar .track{grid-column:1/-1;grid-row:2}}
+.track{height:10px;background:var(--bg2);border-radius:5px;overflow:hidden}
+.fill{height:100%;border-radius:5px}
+.bar .n{text-align:right;font:500 13px var(--mono);color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+
+/* results */
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.res-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.res-card .top2{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.res-card p{font:400 18px/1.45 var(--serif);color:var(--ink)}
+.res-card .src{font-size:13px;color:var(--mute);margin-top:auto}
+.res-card .src a{color:var(--ink2)}
+.tag{justify-self:start;align-self:start;font:500 11px/1 var(--mono);letter-spacing:.04em;border-radius:999px;padding:5px 9px;white-space:nowrap}
+.tag.settled{color:var(--settled);background:rgba(75,227,166,.1)}
+.tag.partly{color:var(--partly);background:rgba(245,181,68,.1)}
+.tag.conditional{color:var(--ink2);background:var(--surface2)}
+.tag.unclear{color:var(--unclear);background:rgba(155,140,255,.1)}
+.tag.none{color:var(--mute);background:var(--bg2)}
+.res-card .caveat2{font-size:13px;color:var(--partly)}
+details.more{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+details.more>summary{cursor:pointer;padding:14px 18px;font-weight:500;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:" +";color:var(--mute)}
+details.more[open]>summary::after{content:" −"}
+.morelist{margin:0;padding:0 18px 16px;list-style:none;display:flex;flex-direction:column;gap:10px}
+.morelist li{font-size:14px;color:var(--ink2);display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+
+/* ledger */
+.filters{display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chips .lbl{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-right:4px;min-width:64px}
+.chip{font:500 13px var(--sans);border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:6px 12px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;min-height:34px}
+.chip .c{font:500 12px var(--mono);color:var(--mute)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed="true"] .c{color:var(--bg);opacity:.7}
+.search{display:flex;gap:10px;align-items:center}
+#q{flex:1;min-width:0;font:16px var(--sans);padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);color:var(--ink)}
+#q::placeholder{color:var(--faint)}
+#count{font:500 13px var(--mono);color:var(--mute);white-space:nowrap}
+.rows{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.entry{border-top:1px solid var(--line)}
+.entry:first-child{border-top:0}
+.entry>summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:14px;align-items:baseline}
+.entry>summary::-webkit-details-marker{display:none}
+.entry>summary:hover{background:var(--surface2)}
+.entry[open]>summary{background:var(--surface2)}
+@media (max-width:640px){.entry>summary{grid-template-columns:1fr;gap:6px}}
+.entry .ttl{font-weight:500;min-width:0;overflow-wrap:anywhere}
+.entry .meta{font:12px var(--mono);color:var(--mute);white-space:nowrap}
+.entry .body{padding:8px 18px 20px 150px;display:flex;flex-direction:column;gap:14px;font-size:15px;background:var(--surface2)}
+@media (max-width:640px){.entry .body{padding-left:18px}}
+.why-line{font-size:14px;color:var(--ink2)}
+.why-line b{color:var(--ink)}
+.res{display:flex;flex-direction:column;gap:8px;border-left:2px solid var(--line2);padding-left:14px}
+.res.ok{border-left-color:var(--settled)}
+.hyp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hyp .k{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-right:2px}
+.code{font:12px var(--mono);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--ink2)}
+.code.ok{color:var(--settled);border-color:rgba(75,227,166,.35)}
+.code.no{color:#FF9DB1;border-color:rgba(255,122,154,.3)}
+blockquote{margin:0;font:13.5px/1.55 var(--mono);color:var(--ink2);background:var(--bg2);border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}
+blockquote::before{content:"verbatim · ";color:var(--faint)}
+.note{font-size:14px;color:var(--ink2);background:rgba(245,181,68,.07);border:1px solid rgba(245,181,68,.2);border-radius:10px;padding:9px 12px}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;font:13px var(--mono)}
+.empty{padding:28px 18px;color:var(--mute)}
+.loadmore{display:flex;justify-content:center;padding:14px;border-top:1px solid var(--line)}
+
+/* method */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.fact b{font:600 26px var(--mono);font-variant-numeric:tabular-nums}
+.fact span{font-size:14px;color:var(--mute)}
+ol.steps,ul.limits{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;max-width:76ch;color:var(--ink2)}
+ol.steps li::marker{font-family:var(--mono);color:var(--faint)}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+noscript p{padding:16px;border:1px solid var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="mark"><i><b></b><b></b><b></b><b></b></i>lean-grh-settled</span>
+    <span>RH for ζ(s) + GRH for Dirichlet L · Lean · Nov 2026</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">A dependency map for “assuming GRH”</div>
+      <h1 style="margin-top:14px">What the Lean proof <em>actually</em> settled</h1>
+      <p class="lede">Mathematicians have proved hundreds of theorems “assuming GRH.” The new Lean proof covers RH for ζ(s) and GRH for Dirichlet L-functions. Of the <b class="num" data-n="cond">149</b> arXiv papers here that prove something conditionally, it settles <b class="num" style="color:var(--settled)" data-n="settled">23</b> outright and <b class="num" style="color:var(--partly)" data-n="partly">9</b> in part. Most of the rest need a GRH the proof doesn’t touch.</p>
+      <p class="caveat">Every “settled” here means settled <i>if the proof passes review</i>, which is ongoing. If review finds a gap, every green square goes back to conditional.</p>
+    </div>
+    <div class="big" aria-label="Headline numbers">
+      <div class="figure"><span class="n num" data-n="settled">23</span><span class="of">of <span class="num" data-n="cond" style="display:inline;font:inherit;color:inherit">149</span> papers<span>settled outright, <b class="num" data-n="partly" style="color:var(--partly)">9</b> more in part</span></span></div>
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </header>
+
+  <section aria-labelledby="g-h">
+    <div class="sec-head">
+      <div class="kicker">01 · The map</div>
+      <h2 id="g-h">Every paper, one square</h2>
+      <p>Each square is one paper with a conditional result. Tap one to see what it proves and what it still needs. Switch to “What’s missing” to color each unsettled paper by its first uncovered hypothesis (many need more than one; the full counts are in the next section).</p>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Color squares by">
+          <button type="button" data-mode="status" aria-pressed="true">By status</button>
+          <button type="button" data-mode="why" aria-pressed="false">What’s missing</button>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="waffle" id="waffle" role="group" aria-label="Papers"></div>
+      <div class="detail" id="detail" aria-live="polite"><p class="hint">Tap or hover a square.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="c-h">
+    <div class="sec-head">
+      <div class="kicker">02 · Why so few</div>
+      <h2 id="c-h">“GRH” usually means more than the proof covers</h2>
+      <p>A result counts as settled only when every hypothesis it uses is on the left. Papers say “assuming GRH” for number fields, Artin and automorphic L-functions too, and those stay open.</p>
+    </div>
+    <div class="cover">
+      <div class="card yes">
+        <div class="kicker" style="color:var(--settled)">Covered by the proof</div>
+        <ul>
+          <li>RH for the Riemann zeta function ζ(s)</li>
+          <li>GRH for Dirichlet L-functions, including the “ERH” behind Miller–Rabin and least non-residue bounds</li>
+          <li>RH for the Dedekind zeta function of an abelian field, which factors into Dirichlet L-functions</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="kicker">What the still-conditional papers need</div>
+        <div class="bars" id="bars"></div>
+        <p class="small" id="bars-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-h">
+    <div class="sec-head">
+      <div class="kicker">03 · In plain words</div>
+      <h2 id="h-h">Results that become unconditional</h2>
+      <p>If the proof stands, these stop needing an asterisk.</p>
+    </div>
+    <div class="results" id="results"></div>
+    <details class="more" id="more"><summary>All <span class="num" id="more-n">32</span> settled and partly settled papers</summary><ul class="morelist" id="morelist"></ul></details>
+  </section>
+
+  <section aria-labelledby="l-h" id="ledger">
+    <div class="sec-head">
+      <div class="kicker">04 · The ledger</div>
+      <h2 id="l-h">Every paper, its exact hypothesis, and the quote</h2>
+      <p>Each entry links to the arXiv abstract. Quotes are word for word from the paper.</p>
+    </div>
+    <div class="filters">
+      <div class="chips" id="chips-s" role="group" aria-label="Filter by status"><span class="lbl">Status</span></div>
+      <div class="chips" id="chips-h" role="group" aria-label="Filter by missing hypothesis"><span class="lbl">Needs</span></div>
+      <div class="search"><input id="q" type="search" placeholder="Search titles, results, quotes or arXiv ids" aria-label="Search the ledger" autocomplete="off"><span id="count" class="num"></span></div>
+    </div>
+    <div class="rows" id="rows"><noscript><p>This ledger needs JavaScript. The raw data is in <a href="map_data.json">map_data.json</a>.</p></noscript></div>
+  </section>
+
+  <section aria-labelledby="m-h">
+    <div class="sec-head">
+      <div class="kicker">05 · Method</div>
+      <h2 id="m-h">How each entry was checked</h2>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>609 / 609</b><span>extracted quotes found word for word in the paper’s text</span></div>
+      <div class="fact"><b><span data-n="agree">149</span> / <span data-n="all">171</span></b><span>papers where two independent extractors agreed on the status</span></div>
+      <div class="fact"><b data-n="disputed">22</b><span>disagreements, each resolved by an audit of the source passages</span></div>
+      <div class="fact"><b>8</b><span>wrong or overstated “settled” calls stopped by the agreement rule</span></div>
+    </div>
+    <ol class="steps">
+      <li>Corpus: arXiv abstracts containing “assuming GRH”, “under GRH”, “conditional on GRH” or “extended Riemann hypothesis”. 181 papers, of which the <span data-n="all">171</span> in mathematics are mapped. <span data-n="none">22</span> of those turned out to have no conditional result of their own, leaving <span data-n="cond">149</span>.</li>
+      <li>Full text of each paper, and every passage within 350 characters of a mention of GRH, ERH or RH.</li>
+      <li>Two extractors (Claude Haiku and Claude Sonnet) read each paper independently and record each conditional result, the exact hypothesis behind it, and a verbatim quote.</li>
+      <li>An entry is accepted only if both extractors’ quotes appear in the paper and both reach the same status. Anything else is a dispute, settled by an audit of the source passages. The audit also re-read every accepted “settled” paper.</li>
+      <li>Cross-model check: all 171 papers were re-extracted with two non-Claude models (GPT-6.1-terra and DeepSeek V4 Pro). They agreed with the map on 132 and 120 of 171. Six statuses changed after review; those entries carry a “Cross-model check” note.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="x-h">
+    <div class="sec-head">
+      <div class="kicker">06 · Limits</div>
+      <h2 id="x-h">What this map can’t tell you</h2>
+    </div>
+    <ul class="limits">
+      <li>“Settled” is conditional on the Lean proof passing review. Nothing here is a claim that it has.</li>
+      <li>The extractors and the auditor are language models. The cross-model check reduces single-model blind spots; it doesn’t remove them.</li>
+      <li>arXiv only, and only papers that mention GRH in the abstract. Results that use GRH only in the body, and published papers not on arXiv, are missing.</li>
+      <li>“Unclear” papers say “GRH” without naming the L-functions in any passage the extractors saw. Each needs a full read.</li>
+      <li>Some hypothesis codes are inferred from the method (for example, an Artin-type density implies Kummer fields). Those entries say so in their notes.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Data, code and both extractions: <a class="mono" href="https://github.com/FibonacciAi/prime-sonar/tree/main/experiments/grh_map">FibonacciAi/prime-sonar · experiments/grh_map</a></span>
+    <span><a class="mono" href="map_data.json">map_data.json</a> · Nov 2026</span>
+  </footer>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+"use strict";
+var DATA=JSON.parse(document.getElementById("data").textContent);
+var COVERED={RH:1,GRH_DIRICHLET:1,DEDEKIND_ABELIAN:1};
+var CODE={RH:"RH for ζ(s)",GRH_DIRICHLET:"GRH, Dirichlet L",DEDEKIND_ABELIAN:"Dedekind ζ, abelian field",
+  DEDEKIND_GENERAL:"Dedekind ζ, general number field",ARTIN_CHEBOTAREV:"Artin L / Chebotarev",KUMMER:"Kummer fields",
+  AUTOMORPHIC:"Modular / automorphic / Hecke",UNSPECIFIED:"“GRH”, not specified",OTHER:"A further conjecture"};
+var WHYORDER=["DEDEKIND_GENERAL","ARTIN_CHEBOTAREV","AUTOMORPHIC","KUMMER","OTHER","UNSPECIFIED"];
+var ST={settled:{k:"settled",label:"Settled"},"partly settled":{k:"partly",label:"Partly settled"},
+  unclear:{k:"unclear",label:"Unclear"},conditional:{k:"conditional",label:"Still conditional"},none:{k:"none",label:"No conditional result"}};
+var ORDER={"settled":0,"partly settled":1,"unclear":2,"conditional":3,"none":4};
+/* plain-English lines, each paraphrasing the result recorded in map_data.json */
+var PLAIN=[
+ ["2412.17199","Every large even number is a sum of two numbers that each have an odd number of prime factors, and every sign pattern of the Liouville function λ(n), λ(N−n) shows up."],
+ ["math/0511228","Elkies–Schütt: every weight-3 newform with rational coefficients comes from a singular K3 surface. It had assumed ERH for odd real Dirichlet characters."],
+ ["1010.5442","Every value of Carmichael’s λ function is taken at least twice. The paper derived this from Dirichlet ERH."],
+ ["2508.11125","There are exactly 161 imaginary quadratic fields with Pólya index 2. The count rested on GRH for imaginary quadratic fields, which are abelian."],
+ ["1304.6937","A fast algorithm that either finds a square factor of N or proves N is squarefree, in time exp((log N)^(θ*+o(1)))."],
+ ["2311.17231","For q ≥ 10⁹, the least Elkies prime is at most (2 log 4q + 4)², plus a count of Elkies primes up to X."],
+ ["1406.7078","Algorithms that generate random primes close to uniformly while spending fewer random bits."],
+ ["2611.19610","The number of elite primes up to x is O(x^(3/4) (log x)^(1/2))."],
+ ["2303.09510","GRH for all Dirichlet L-functions is equivalent to RH plus a distributional property of the zeta zeros, so the zeta zeros have that property."],
+ ["1807.03607","A mod p version of André–Oort for products of two modular curves. It assumed GRH for quadratic fields."],
+ ["1205.5653","Deterministic factoring of prime-degree polynomials over finite fields in poly(log q, n^(r+log l)) time.","The polynomial-time half of Cor 1.2 still assumes Linnik’s constant L = 2."],
+ ["2404.08380","Bounds on the least quadratic non-residue and the least prime in an arithmetic progression, via Fourier optimization.","An appendix corollary still assumes the paper’s Conjecture 14."]
+];
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+function base(a){return a.replace(/v\d+$/,"");}
+function slug(a){return "p-"+base(a).replace(/[^a-zA-Z0-9]/g,"-");}
+function clean(t){return t.replace(/\\operatorname\{([^}]*)\}/g,"$1").replace(/\\tfrac12/g,"½").replace(/\\ell/g,"ℓ").replace(/\\chi/g,"χ")
+  .replace(/\\mathbf\{([^}]*)\}/g,"$1").replace(/\\mathbb\{([^}]*)\}/g,"$1").replace(/\\text\{([^}]*)\}/g,"$1").replace(/\\log/g,"log").replace(/[{}$\\]/g,"").replace(/\s+/g," ").trim();}
+function missing(d){var m=[];d.h.forEach(function(h){if(!COVERED[h]&&m.indexOf(h)<0)m.push(h);});
+  m.sort(function(a,b){return WHYORDER.indexOf(a)-WHYORDER.indexOf(b);});return m;}
+function primaryWhy(d){var m=missing(d);return m.length?m[0]:null;}
+
+DATA.forEach(function(d){d.t=clean(d.t);d.b=base(d.a);d.miss=(d.s==="settled"||d.s==="none")?[]:missing(d);
+  d.hay=(d.t+" "+d.a+" "+d.n+" "+d.r.map(function(r){return r.x+" "+r.q+" "+r.c.join(" ");}).join(" ")+" "+d.h.map(function(h){return CODE[h]||h;}).join(" ")).toLowerCase();});
+var byBase={};DATA.forEach(function(d){byBase[d.b]=d;});
+function cnt(s){return DATA.filter(function(d){return d.s===s;}).length;}
+var C={all:DATA.length,settled:cnt("settled"),partly:cnt("partly settled"),conditional:cnt("conditional"),unclear:cnt("unclear"),none:cnt("none"),disputed:DATA.filter(function(d){return d.d;}).length};
+C.cond=C.all-C.none;C.agree=C.all-C.disputed;
+document.querySelectorAll("[data-n]").forEach(function(e){var k=e.getAttribute("data-n");if(C[k]!=null)e.textContent=C[k];});
+
+/* hero stack + stats */
+var stack=document.getElementById("stack");
+[["settled",C.settled],["partly",C.partly],["unclear",C.unclear],["conditional",C.conditional]].forEach(function(x){
+  var i=el("i");i.style.flex=String(x[1]);i.style.background=x[0]==="unclear"?"var(--unclear)":"var(--"+(x[0]==="conditional"?"cond":x[0])+")";if(x[0]==="unclear")i.style.opacity=".55";stack.appendChild(i);});
+var stats=document.getElementById("stats");
+[["settled","Settled",C.settled,"var(--settled)"],["partly","Partly settled",C.partly,"var(--partly)"],["unclear","Unclear",C.unclear,"var(--unclear)"],["conditional","Still conditional",C.conditional,"var(--cond)"]].forEach(function(x){
+  var s=el("div","stat");s.appendChild(el("b","",String(x[2])));var sp=el("span");var dt=el("i","dot");dt.style.background=x[3];sp.appendChild(dt);sp.appendChild(document.createTextNode(x[1]));s.appendChild(sp);stats.appendChild(s);});
+
+/* waffle */
+var mode="status",selected=null;
+var cond=DATA.filter(function(d){return d.s!=="none";});
+var wf=document.getElementById("waffle"),detail=document.getElementById("detail"),legend=document.getElementById("legend");
+var cells=[];
+function sortForMode(){
+  return cond.slice().sort(function(a,b){
+    if(mode==="why"){var ka=a.s==="settled"?-2:a.s==="partly settled"?-1:WHYORDER.indexOf(primaryWhy(a)),kb=b.s==="settled"?-2:b.s==="partly settled"?-1:WHYORDER.indexOf(primaryWhy(b));if(ka!==kb)return ka-kb;}
+    return ORDER[a.s]-ORDER[b.s]||a.y.localeCompare(b.y)||a.b.localeCompare(b.b);});
+}
+function colorOf(d){
+  if(d.s==="settled")return {cls:"c-settled"};if(d.s==="partly settled")return {cls:"c-partly"};
+  if(mode==="status")return {cls:d.s==="unclear"?"c-unclear":"c-conditional"};
+  var w=primaryWhy(d)||"UNSPECIFIED";return {bg:"var(--h-"+w+")"};
+}
+function drawLegend(){
+  legend.textContent="";
+  function item(sw,label,n){var sp=el("span");sp.appendChild(sw);sp.appendChild(document.createTextNode(label));if(n!=null)sp.appendChild(el("b","num",String(n)));legend.appendChild(sp);}
+  item(el("i","sw c-settled"),"Settled",C.settled);item(el("i","sw c-partly"),"Partly",C.partly);
+  if(mode==="status"){item(el("i","sw c-unclear"),"Unclear",C.unclear);item(el("i","sw c-conditional"),"Still conditional",C.conditional);}
+  else{var t={};cond.forEach(function(d){if(d.s==="conditional"||d.s==="unclear"){var w=primaryWhy(d)||"UNSPECIFIED";t[w]=(t[w]||0)+1;}});
+    WHYORDER.forEach(function(w){if(!t[w])return;var s=el("i","sw");s.style.background="var(--h-"+w+")";item(s,CODE[w],t[w]);});}
+}
+function drawWaffle(){
+  wf.textContent="";cells=[];
+  sortForMode().forEach(function(d){
+    var b=el("button","cell");b.type="button";var c=colorOf(d);if(c.cls)b.classList.add(c.cls);if(c.bg)b.style.background=c.bg;
+    b.setAttribute("aria-label",ST[d.s].label+": "+d.t);b.setAttribute("aria-pressed",String(selected===d));b._d=d;
+    b.addEventListener("mouseenter",function(){if(!selected)show(d,false);});
+    b.addEventListener("focus",function(){show(d,false);});
+    b.addEventListener("click",function(){selected=d;cells.forEach(function(x){x.setAttribute("aria-pressed",String(x._d===d));});show(d,true);});
+    wf.appendChild(b);cells.push(b);});
+  drawLegend();
+}
+function whyText(d){
+  if(d.s==="settled")return "Every hypothesis it uses is covered by the proof.";
+  if(d.s==="partly settled")return "Its GRH part is covered; another result in it still assumes "+(d.miss.length?d.miss.map(function(h){return CODE[h];}).join(", ").toLowerCase():"a further conjecture")+".";
+  if(d.s==="unclear")return "Says “GRH” without naming which L-functions"+(d.miss.length>1?"; also needs "+d.miss.filter(function(h){return h!=="UNSPECIFIED";}).map(function(h){return CODE[h];}).join(", "):"")+".";
+  return "Still needs: "+d.miss.map(function(h){return CODE[h];}).join(", ")+".";
+}
+function show(d,pinned){
+  detail.textContent="";
+  var row=el("div","row");row.appendChild(el("span","tag "+ST[d.s].k,ST[d.s].label));row.appendChild(el("span","mono mute",d.b+" · "+d.y));detail.appendChild(row);
+  detail.appendChild(el("div","t",d.t));
+  detail.appendChild(el("div","why",whyText(d)));
+  var r2=el("div","row");var go=el("button","btn","Open in ledger");go.type="button";go.addEventListener("click",function(){openEntry(d,true);});r2.appendChild(go);
+  var a=el("a","btn ghost","arXiv ↗");a.href="https://arxiv.org/abs/"+d.b;a.target="_blank";a.rel="noopener";r2.appendChild(a);detail.appendChild(r2);
+}
+document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){mode=b.getAttribute("data-mode");
+  document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});drawWaffle();});});
+
+/* coverage bars */
+var tally={};DATA.forEach(function(d){if(d.s==="conditional"||d.s==="unclear")d.miss.forEach(function(h){tally[h]=(tally[h]||0)+1;});});
+var keys=Object.keys(tally).sort(function(a,b){return tally[b]-tally[a];});var mx=tally[keys[0]]||1;
+var bars=document.getElementById("bars");
+keys.forEach(function(k){var r=el("button","bar");r.type="button";r.setAttribute("aria-label","Show the "+tally[k]+" papers that need "+CODE[k]);
+  r.appendChild(el("span","",CODE[k]));var t=el("div","track"),f=el("div","fill");f.style.width=(100*tally[k]/mx)+"%";f.style.background="var(--h-"+k+")";t.appendChild(f);r.appendChild(t);
+  r.appendChild(el("span","n num",String(tally[k])));r.addEventListener("click",function(){fS="open";fH=k;q.value="";syncChips();drawRows();document.getElementById("ledger").scrollIntoView({behavior:"smooth"});});bars.appendChild(r);});
+document.getElementById("bars-note").textContent="Counts are the "+(C.conditional+C.unclear)+" papers still conditional or unclear. Papers can need several. Tap a bar to list them.";
+
+/* results */
+var resEl=document.getElementById("results");
+PLAIN.forEach(function(p){var d=byBase[p[0]];if(!d)return;
+  var c=el("article","res-card");var t=el("div","top2");t.appendChild(el("span","tag "+ST[d.s].k,ST[d.s].label));t.appendChild(el("span","mono small",d.y));c.appendChild(t);
+  c.appendChild(el("p","",p[1]));if(p[2])c.appendChild(el("div","caveat2",p[2]));
+  var s=el("div","src");var a=el("a","",d.t);a.href="#"+slug(d.a);a.addEventListener("click",function(e){e.preventDefault();openEntry(d,true);});s.appendChild(a);s.appendChild(document.createTextNode(" · "+d.b));c.appendChild(s);resEl.appendChild(c);});
+var ml=document.getElementById("morelist");var setp=DATA.filter(function(d){return d.s==="settled"||d.s==="partly settled";}).sort(function(a,b){return ORDER[a.s]-ORDER[b.s]||b.y.localeCompare(a.y);});
+document.getElementById("more-n").textContent=setp.length;
+setp.forEach(function(d){var li=el("li");li.appendChild(el("span","tag "+ST[d.s].k,ST[d.s].k==="partly"?"Partly":"Settled"));
+  var a=el("a","",d.t);a.href="#"+slug(d.a);a.addEventListener("click",function(e){e.preventDefault();openEntry(d,true);});li.appendChild(a);ml.appendChild(li);});
+
+/* ledger */
+var fS="all",fH=null,q=document.getElementById("q"),rows=document.getElementById("rows"),countEl=document.getElementById("count");
+var SCHIPS=[["all","All",C.all],["settled","Settled",C.settled],["partly settled","Partly settled",C.partly],["conditional","Still conditional",C.conditional],["unclear","Unclear",C.unclear],["none","No conditional result",C.none],["disputed","Disputed, then audited",C.disputed]];
+var cs=document.getElementById("chips-s"),ch=document.getElementById("chips-h");
+SCHIPS.forEach(function(c){var b=el("button","chip");b.type="button";b.dataset.v=c[0];b.appendChild(document.createTextNode(c[1]));b.appendChild(el("span","c num",String(c[2])));
+  b.addEventListener("click",function(){fS=c[0];fH=null;syncChips();drawRows();});cs.appendChild(b);});
+var hcount={};DATA.forEach(function(d){d.miss.forEach(function(h){hcount[h]=(hcount[h]||0)+1;});});
+WHYORDER.forEach(function(h){if(!hcount[h])return;var b=el("button","chip");b.type="button";b.dataset.v=h;var sw=el("i","sw");sw.style.background="var(--h-"+h+")";b.appendChild(sw);
+  b.appendChild(document.createTextNode(CODE[h]));b.appendChild(el("span","c num",String(hcount[h])));
+  b.addEventListener("click",function(){fH=(fH===h?null:h);if(fH&&(fS==="settled"))fS="all";syncChips();drawRows();});ch.appendChild(b);});
+function syncChips(){cs.querySelectorAll(".chip").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===fS||(fS==="open"&&false)));});
+  ch.querySelectorAll(".chip").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===fH));});}
+function matches(d,term){
+  if(fS==="disputed"){if(!d.d)return false;}else if(fS==="open"){if(!(d.s==="conditional"||d.s==="unclear"))return false;}else if(fS!=="all"&&d.s!==fS)return false;
+  if(fH&&d.miss.indexOf(fH)<0)return false;
+  if(term){var parts=term.split(/\s+/);for(var i=0;i<parts.length;i++)if(d.hay.indexOf(parts[i])<0)return false;}
+  return true;}
+var LIMIT=40,shown=LIMIT;
+function entryNode(d){
+  var det=el("details","entry");det.id=slug(d.a);var s=el("summary");
+  s.appendChild(el("span","tag "+ST[d.s].k,ST[d.s].label));s.appendChild(el("span","ttl",d.t));
+  s.appendChild(el("span","meta",d.b+" · "+d.y+(d.d?" · audited":"")));det.appendChild(s);
+  var built=false;
+  det.addEventListener("toggle",function(){if(!det.open||built)return;built=true;
+    var body=el("div","body");
+    var w=el("div","why-line");w.appendChild(el("b","","Why this status: "));w.appendChild(document.createTextNode(d.s==="none"?"No conditional result of its own. GRH appears only in cited work or background.":whyText(d)));body.appendChild(w);
+    if(d.n)body.appendChild(el("div","note",d.n));
+    d.r.forEach(function(r){var ok=r.c.length&&r.c.every(function(c){return COVERED[c];});var box=el("div","res"+(ok?" ok":""));
+      box.appendChild(el("div","",r.x));
+      var hy=el("div","hyp");hy.appendChild(el("span","k","Hypothesis"));r.c.forEach(function(c){hy.appendChild(el("span","code "+(COVERED[c]?"ok":"no"),CODE[c]||c));});if(!r.c.length)hy.appendChild(el("span","code","none"));box.appendChild(hy);
+      if(r.q)box.appendChild(el("blockquote","","“"+r.q+"”"));body.appendChild(box);});
+    var ln=el("div","links");var a=el("a","","arxiv.org/abs/"+d.b+" ↗");a.href="https://arxiv.org/abs/"+d.b;a.target="_blank";a.rel="noopener";ln.appendChild(a);
+    var p=el("a","","PDF ↗");p.href="https://arxiv.org/pdf/"+d.a;p.target="_blank";p.rel="noopener";ln.appendChild(p);
+    var lk=el("a","","link to this entry");lk.href="#"+slug(d.a);ln.appendChild(lk);body.appendChild(ln);
+    det.appendChild(body);});
+  return det;
+}
+function drawRows(keepShown){
+  if(!keepShown)shown=LIMIT;
+  rows.textContent="";var term=q.value.trim().toLowerCase();
+  var list=DATA.filter(function(d){return matches(d,term);}).sort(function(a,b){return ORDER[a.s]-ORDER[b.s]||b.y.localeCompare(a.y)||a.b.localeCompare(b.b);});
+  countEl.textContent=list.length+" / "+C.all;
+  if(!list.length){rows.appendChild(el("div","empty","No papers match. Clear the search or pick another filter."));return list;}
+  list.slice(0,shown).forEach(function(d){rows.appendChild(entryNode(d));});
+  if(list.length>shown){var lm=el("div","loadmore");var b=el("button","btn ghost","Show "+(list.length-shown)+" more");b.type="button";b.addEventListener("click",function(){shown=list.length;drawRows(true);});lm.appendChild(b);rows.appendChild(lm);}
+  return list;
+}
+function openEntry(d,scroll){
+  fS="all";fH=null;q.value="";syncChips();
+  var list=drawRows();var idx=list.indexOf(d);if(idx>=shown){shown=list.length;drawRows(true);}
+  var t=document.getElementById(slug(d.a));if(!t)return;t.open=true;t.dispatchEvent(new Event("toggle"));
+  if(scroll){t.scrollIntoView({behavior:"smooth",block:"start"});t.querySelector("summary").focus({preventScroll:true});}
+  if(history.replaceState)history.replaceState(null,"","#"+slug(d.a));
+}
+var tmr;q.addEventListener("input",function(){clearTimeout(tmr);tmr=setTimeout(function(){drawRows();},80);});
+
+syncChips();drawWaffle();drawRows();
+if(location.hash&&location.hash.indexOf("#p-")===0){var id=location.hash.slice(1);var hit=DATA.filter(function(d){return slug(d.a)===id;})[0];if(hit)setTimeout(function(){openEntry(hit,true);},50);}
+})();
+</script>
+</body>
+</html>
